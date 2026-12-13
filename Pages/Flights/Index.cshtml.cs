@@ -1,0 +1,3 @@
+using Airline.Services;using Airline.Models;using Airline.Data;using Microsoft.AspNetCore.Mvc.RazorPages;using Microsoft.EntityFrameworkCore;
+namespace Airline.Pages.Flights;
+public class IndexModel(IFlightService service,AppDbContext db,IConfiguration config):PageModel {public List<Flight> Flights {get;set;}=[];public List<Airport> Airports {get;set;}=[];public int Total {get;set;} public int PageNo {get;set;} public async Task OnGetAsync(string? search,int? airport,string? sort,int pageNo=1){PageNo=Math.Max(1,pageNo);Flights=await service.List(search,airport,sort,PageNo);Total=(int)Math.Ceiling(await service.Count(search,airport)/(double)config.GetValue("Paging:PageSize",10));Airports=await db.Airports.ToListAsync();}}

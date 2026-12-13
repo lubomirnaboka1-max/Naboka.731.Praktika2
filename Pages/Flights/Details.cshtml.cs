@@ -1,0 +1,3 @@
+using Airline.Models;using Airline.Data;using Airline.Services;using Microsoft.AspNetCore.Mvc;using Microsoft.AspNetCore.Mvc.RazorPages;using Microsoft.EntityFrameworkCore;
+namespace Airline.Pages.Flights;
+public class DetailsModel(AppDbContext db,IFlightService service):PageModel {[BindProperty] public Flight Item {get;set;}=new();public List<Airport> Airports {get;set;}=[];public async Task<IActionResult> OnGetAsync(int id=0){Airports=await db.Airports.ToListAsync();var item=await service.Get(id);if(item==null)return NotFound();Item=item;return Page();}}

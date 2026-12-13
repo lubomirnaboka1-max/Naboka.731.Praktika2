@@ -1,0 +1,4 @@
+@page "{id:int?}"
+@model Airline.Pages.Flights.DetailsModel
+<h1>Деталі</h1>
+<p>Number: @Model.Item.Number</p><p>Destination: @Model.Item.Destination</p><p>Departure: @Model.Item.Departure</p><p>Price: @Model.Item.Price</p><p>Seats: @Model.Item.Seats</p><p>AirportId: @Model.Item.AirportId</p><form method="post" asp-page="/Bookings" asp-page-handler="Book" asp-route-id="@Model.Item.Id"><button class="btn btn-primary">Забронювати</button></form><p><a asp-page="Index">Назад</a></p>

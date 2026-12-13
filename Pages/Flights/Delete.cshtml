@@ -1,0 +1,4 @@
+@page "{id:int?}"
+@model Airline.Pages.Flights.DeleteModel
+<h1>Видалення</h1>
+<p>Number: @Model.Item.Number</p><p>Destination: @Model.Item.Destination</p><p>Departure: @Model.Item.Departure</p><p>Price: @Model.Item.Price</p><p>Seats: @Model.Item.Seats</p><p>AirportId: @Model.Item.AirportId</p><form method="post"><button class="btn btn-danger">Підтвердити видалення</button></form><p><a asp-page="Index">Назад</a></p>

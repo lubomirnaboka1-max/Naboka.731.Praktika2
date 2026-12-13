@@ -1,0 +1,3 @@
+@page
+@model Airline.Pages.BookingsModel
+<h1>Мої бронювання</h1><p>@TempData["Message"]</p>@foreach(var b in Model.Items){<p>@b.Flight?.Number — @b.Flight?.Destination</p><form method="post" asp-page-handler="Cancel" asp-route-id="@b.Id"><button>Скасувати</button></form>}
